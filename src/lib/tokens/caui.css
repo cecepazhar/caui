@@ -1,3 +1,22 @@
-/* CAUI Master Theme Tokens — Compatibility Alias for tokens.css */
+/*
+ * CAUI — satu import untuk aplikasi berbasis Tailwind 4:
+ *
+ *   @import "tailwindcss";
+ *   @import "@cecepazhar/caui/caui.css";
+ *
+ * Isi:
+ *  - token desain (--ca-*) + tema per aplikasi ([data-theme="<id>"])
+ *  - animasi bersama
+ *  - @source: Tailwind aplikasi ikut memindai komponen CAUI, sehingga kelas
+ *    utilitas di dalam komponen ikut terbangun walau paketnya ada di node_modules
+ *  - varian `dark:` berbasis kelas `.dark` (sama dengan token CAUI)
+ *
+ * Aplikasi tanpa Tailwind cukup memakai "@cecepazhar/caui/tokens.css".
+ */
 @import './tokens.css';
 @import './animations.css';
+
+@source "../components";
+
+
+@custom-variant dark (&:where(.dark, .dark *));

@@ -26,10 +26,35 @@
 Di proyek Anda, pasang paket `@cecepazhar/caui`:
 
 ```bash
-pnpm add @cecepazhar/caui
-# atau via local workspace link
+# versi terkunci lewat tag git (disarankan untuk produk)
+pnpm add github:cecepazhar/caui#v1.4.0
+# atau, saat mengembangkan caui bersamaan, tautan lokal
 pnpm add file:../../caui
 ```
+
+### Gaya (wajib, satu kali di CSS utama aplikasi)
+Komponen CAUI memakai kelas Tailwind 4. Import `caui.css` setelah Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@cecepazhar/caui/caui.css";
+```
+
+`caui.css` berisi token `--ca-*`, animasi, varian `dark:` berbasis kelas `.dark`, dan
+`@source` yang menyuruh Tailwind aplikasi memindai komponen CAUI. Tanpa baris ini,
+kelas di dalam komponen tidak ikut terbangun karena paketnya berada di `node_modules`.
+Aplikasi tanpa Tailwind cukup memakai `@cecepazhar/caui/tokens.css`.
+
+Warna brand mengikuti aplikasi: pasang `data-theme="<id>"` di `<html>`
+(lihat `CA_APPS_THEMES`, misal `caforge`, `cacash`, `caterm`).
+
+### Splash screen
+```svelte
+<SplashScreen appName="CAForge" version="0.1.0" tagline="Game & App Asset Forge"
+  progress={pct} step="Memuat katalog…" by="oleh Cecep Azhar · Fathforce" />
+```
+`variant="card"` (bawaan) = kartu bulat maks 560×340, untuk jendela splash atau overlay;
+`variant="fill"` = memenuhi wadah. Tanpa `progress`, ia berjalan sendiri selama `duration`.
 
 ### Import Komponen:
 ```svelte

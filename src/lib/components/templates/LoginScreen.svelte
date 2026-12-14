@@ -15,8 +15,8 @@
   }
 
   let {
-    title = 'Sign In to CATerm Account',
-    subtitle = 'Connect to CA Global Cloud & sync your encrypted servers',
+    title = 'Sign in',
+    subtitle = '',
     showSso = true,
     loading = false,
     onsubmit,
@@ -24,8 +24,8 @@
     class: customClass = '',
   }: Props = $props();
 
-  let email = $state('developer@fathforce.com');
-  let password = $state('••••••••••••');
+  let email = $state('');
+  let password = $state('');
   let showPassword = $state(false);
   let rememberMe = $state(true);
   let statusMessage = $state<{ type: 'info' | 'error' | 'success'; text: string } | null>(null);
@@ -48,7 +48,7 @@
       <Icon name="lock" size={22} />
     </div>
     <h2 class="text-xl font-bold text-white tracking-tight">{title}</h2>
-    <p class="text-xs text-neutral-400 max-w-xs mx-auto leading-relaxed">{subtitle}</p>
+    {#if subtitle}<p class="text-xs text-neutral-400 max-w-xs mx-auto leading-relaxed">{subtitle}</p>{/if}
   </div>
 
   {#if statusMessage}

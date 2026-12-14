@@ -17,9 +17,7 @@
 
   let {
     seats = 7,
-    members = $bindable([
-      { id: '1', name: 'Cecep Azhar', email: 'owner@fathforce.com', role: 'owner', addedAt: 'Oct 2026' }
-    ]),
+    members = $bindable([]),
     oninvite,
     onremove,
     class: customClass = '',

@@ -138,6 +138,15 @@ export const CA_APPS_THEMES: AppThemeInfo[] = [
     characteristics: "Titik pusat kedaulatan, lisensi Ed25519."
   },
   {
+    id: "caforge",
+    name: "CAForge",
+    role: "Game & App Asset Forge (AI Pixel Art, Audio & Characters)",
+    color: "#d8b26a",
+    glow: "rgba(216, 178, 106, 0.15)",
+    contrast: "#09090b",
+    characteristics: "Menempa aset: konsistensi tokoh, hemat kredit, alur game."
+  },
+  {
     id: "caframework",
     name: "CAFramework",
     role: "Base Core Template Engine",
@@ -157,4 +166,4 @@ export const CA_APPS_THEMES: AppThemeInfo[] = [
   }
 ];
 
-export type CaAppId = "caterm" | "camark" | "castudio" | "cacash" | "catama" | "fathstore" | "cabench" | "catable" | "capost" | "cabook" | "caproduct" | "cavision" | "caentech" | "caigent" | "gcchub" | "caframework" | "caui";
+export type CaAppId = "caterm" | "camark" | "castudio" | "cacash" | "catama" | "fathstore" | "cabench" | "catable" | "capost" | "cabook" | "caproduct" | "cavision" | "caentech" | "caigent" | "gcchub" | "caforge" | "caframework" | "caui";

@@ -675,7 +675,7 @@
     <h2 class={sectionTitle}>FramelessHeader</h2>
     <p class="text-xs text-[var(--ca-text-muted)]">Props: variant (primary/ghost), size (sm/md)</p>
     <div class="overflow-hidden rounded-xl border border-[var(--ca-border)]">
-      <FramelessHeader />
+      <FramelessHeader title="CAUI" />
       <div class="p-6 bg-[var(--ca-surface-elevated)] text-xs text-[var(--ca-text-muted)]">
         Application content area below the frameless header.
       </div>

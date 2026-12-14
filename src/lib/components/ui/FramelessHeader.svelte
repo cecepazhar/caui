@@ -20,7 +20,7 @@
   }
 
   let {
-    title = 'CATerm',
+    title = '',
     subtitle = '',
     showControls = true,
     onMinimize,
