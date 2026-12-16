@@ -115,6 +115,7 @@ CAUI (CA Design System) v1.0 establishes the visual identity, tokens, and compon
 - **Sovereign Developer First:** Zero telemetry leaks, zero-knowledge storage, local-first architecture.
 - **Cyberpunk Monoline Wireframe & Tech-Brutalist HUD:** Deep `#0A0A0C` surface base, hollow negative space, crisp 1px borders, subtle halos, and high-readability monochrome typography.
 - **Anti-Bloat:** Strict component size scale, high performance Svelte 5 runes (`$state`, `$props`, `$derived`), zero heavy multi-color gradients.
+- **One-glyph app icons:** Every `src/lib/assets/<slug>/icon*.svg` carries exactly one app glyph; no author crest/watermark is layered onto app icons (uniform across all slugs). The author brandmark is reserved for website chrome only.
 
 ## Colors
 

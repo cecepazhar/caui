@@ -1,3 +1,4 @@
+import html
 import os
 import subprocess
 from pathlib import Path
@@ -30,6 +31,21 @@ APPS = [
         "svg_content": """
           <path d="M200 180 L280 256 L200 332 L120 256 Z" fill="none" stroke="#8B5CF6" stroke-width="24" stroke-linejoin="round"/>
           <circle cx="200" cy="256" r="28" fill="#EDEDED"/>
+        """
+    },
+    {
+        "id": "caforge",
+        "name": "CAForge",
+        "color": "#d8b26a",
+        "tagline": "Game & App Asset Forge",
+        "style": "dock",
+        "svg_content": """
+          <g fill="none" stroke="#d8b26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="23" cy="23" r="2.5"/>
+            <path d="M 23.00 14.00 L 23.00 8.00"/>
+            <path d="M 30.79 27.50 L 35.99 30.50"/>
+            <path d="M 15.21 27.50 L 10.01 30.50"/>
+          </g>
         """
     },
     {
@@ -164,7 +180,7 @@ APPS = [
         "name": "CAUI",
         "color": "#E2E8F0",
         "svg_content": """
-          <!-- Dual Wings Emblem Mini -->
+          <!-- Emblem Mini (single object: two halves + centre block) -->
           <path fill-rule="evenodd" clip-rule="evenodd" d="M175 190 L120 220 V255 L175 285 V245 L160 238 L175 230 V190 Z" fill="#E2E8F0" />
           <path fill-rule="evenodd" clip-rule="evenodd" d="M225 190 L280 220 V255 L225 285 V245 L240 238 L225 230 V190 Z" fill="#E2E8F0" />
           <rect x="185" y="230" width="30" height="30" rx="6" fill="none" stroke="#E2E8F0" stroke-width="12"/>
@@ -172,25 +188,59 @@ APPS = [
     }
 ]
 
-# Dual wings header watermark path (scaled for 400x400 viewBox)
-DUAL_WINGS_BG = """
-  <!-- Dual Wing Cecep Azhar Crest Geometry (Top Watermark / Wings) -->
-  <g opacity="0.45" transform="translate(140, 50) scale(0.09)">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M581 0L0 301V644L581 945V546L421 473L581 399V0ZM529 86L52 332V613L529 859V574L308 473L529 371V86Z" fill="{color}"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M753 0L1334 301V644L753 945V546L913 473L753 399V0ZM805 86L1282 332V613L805 859V574L1026 473L805 371V86Z" fill="{color}"/>
-  </g>
-"""
+def build_dock_svgs(app: dict) -> tuple[str, str, str, str]:
+    """Minimal dock style: 46px tile, 1px border, one monoline gold glyph.
 
-BASE_DIR = Path("/home/cecepazhar/Product/caui/src/lib/assets")
+    Used by CAForge (`style: "dock"`). No crest watermark, no glow, no
+    gradient, no secondary colour — this matches the CA family dock strip.
+    """
+    glyph = app["svg_content"]
+    color = app["color"]
+    icon = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46" width="100%" height="100%">
+  <rect x="0.5" y="0.5" width="45" height="45" rx="12" fill="#111214" stroke="#303236" stroke-width="1"/>
+  <g>
+    {glyph}
+  </g>
+</svg>"""
+    transparent = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46" width="100%" height="100%">
+  <g>
+    {glyph}
+  </g>
+</svg>"""
+    light = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46" width="100%" height="100%">
+  <rect x="0.5" y="0.5" width="45" height="45" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <g>
+    {glyph}
+  </g>
+</svg>"""
+    wordmark = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" width="512" height="160">
+  <rect x="0.5" y="0.5" width="511" height="159" rx="24" fill="#111214" stroke="#303236" stroke-width="1"/>
+  <g transform="translate(20 57)">
+    <rect x="0.5" y="0.5" width="45" height="45" rx="12" fill="#111214" stroke="#303236" stroke-width="1"/>
+    {glyph}
+  </g>
+  <text x="90" y="82" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">{html.escape(app['name'])}</text>
+  <text x="90" y="110" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500" fill="{color}">{html.escape(app['tagline'])}</text>
+</svg>"""
+    return icon, transparent, light, wordmark
+
+
+# Override with CAUI_ASSETS_DIR to generate into a checkout at a different path.
+BASE_DIR = Path(os.environ.get("CAUI_ASSETS_DIR", "/home/cecepazhar/Product/caui/src/lib/assets"))
 BASE_DIR.mkdir(parents=True, exist_ok=True)
 
 SIZES = [32, 64, 128, 256, 512]
 
-for app in APPS:
+# Optional comma-separated id filter (e.g. CAUI_ASSET_IDS=caforge) so a single
+# family can be regenerated without touching the other 17 icon folders.
+_only = os.environ.get("CAUI_ASSET_IDS", "").strip()
+SELECTED = {part.strip() for part in _only.split(",") if part.strip()}
+APPS_TO_GENERATE = [app for app in APPS if not SELECTED or app["id"] in SELECTED]
+
+for app in APPS_TO_GENERATE:
     app_dir = BASE_DIR / app["id"]
     app_dir.mkdir(parents=True, exist_ok=True)
     color = app["color"]
-    wings = DUAL_WINGS_BG.format(color=color)
 
     # 1. icon.svg (Standard Dark Theme HUD Squircle)
     icon_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
@@ -209,9 +259,7 @@ for app in APPS:
   <rect x="16" y="16" width="368" height="368" rx="68" fill="#121217" stroke="url(#border_grad_{app['id']})" stroke-width="6"/>
   <rect x="20" y="20" width="360" height="360" rx="64" fill="url(#glow_{app['id']})"/>
 
-  {wings}
-
-  <!-- App Specific Glyph -->
+  <!-- App Specific Glyph — satu objek, tanpa watermark/crest -->
   <g>
     {app['svg_content']}
   </g>
@@ -219,7 +267,6 @@ for app in APPS:
 
     # 2. icon-transparent.svg (No background/border for taskbars)
     icon_transparent_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
-  {wings}
   <g>
     {app['svg_content']}
   </g>
@@ -234,15 +281,48 @@ for app in APPS:
     </linearGradient>
   </defs>
   <rect x="16" y="16" width="368" height="368" rx="68" fill="#FFFFFF" stroke="url(#border_light_{app['id']})" stroke-width="6"/>
-  {wings}
   <g>
     {app['svg_content']}
   </g>
 </svg>"""
 
+    # 4. icon-icon-text.svg (wordmark lockup, same template as caui/camark/cabench).
+    icon_text_svg = ""
+    if app.get("tagline"):
+        icon_text_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="symbolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1D9A6" />
+      <stop offset="100%" stop-color="{color}" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{color}" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="{color}" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background squircle -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#0A0A0C" stroke="{color}" stroke-width="4" stroke-opacity="0.35"/>
+
+  <g transform="translate(256, 185) scale(0.72) translate(-256, -256)">
+    <circle cx="256" cy="256" r="200" fill="url(#glow)"/>
+    <g fill="none">
+      {app['svg_content']}
+    </g>
+  </g>
+
+  <text x="256" y="390" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">{html.escape(app['name'])}</text>
+  <text x="256" y="425" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="16" font-weight="500" fill="#94A3B8" letter-spacing="0.2">{html.escape(app['tagline'])}</text>
+</svg>"""
+
+    if app.get("style") == "dock":
+        icon_svg, icon_transparent_svg, icon_light_svg, icon_text_svg = build_dock_svgs(app)
+
     (app_dir / "icon.svg").write_text(icon_svg)
     (app_dir / "icon-transparent.svg").write_text(icon_transparent_svg)
     (app_dir / "icon-light.svg").write_text(icon_light_svg)
+    if icon_text_svg:
+        (app_dir / "icon-icon-text.svg").write_text(icon_text_svg)
 
     # Convert to PNGs using ImageMagick
     for size in SIZES:
@@ -266,6 +346,9 @@ for app in APPS:
         str(ico_path)
     ], check=True)
 
+    # Canonical 512px PNG used by consumers that expect plain `icon.png`.
+    (app_dir / "icon.png").write_bytes((app_dir / "icon-512.png").read_bytes())
+
     print(f"Generated assets for {app['name']} ({app['id']})")
 
-print("All 17 CA Application icon & theme assets generated successfully.")
+print(f"All {len(APPS_TO_GENERATE)} CA application icon & theme asset set(s) generated successfully.")

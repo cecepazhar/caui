@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" width="512" height="160">
+  <rect x="0.5" y="0.5" width="511" height="159" rx="24" fill="#111214" stroke="#303236" stroke-width="1"/>
+  <g transform="translate(20 57)">
+    <rect x="0.5" y="0.5" width="45" height="45" rx="12" fill="#111214" stroke="#303236" stroke-width="1"/>
+    
+          <g fill="none" stroke="#d8b26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="23" cy="23" r="2.5"/>
+            <path d="M 23.00 14.00 L 23.00 8.00"/>
+            <path d="M 30.79 27.50 L 35.99 30.50"/>
+            <path d="M 15.21 27.50 L 10.01 30.50"/>
+          </g>
+        
+  </g>
+  <text x="90" y="82" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">CAForge</text>
+  <text x="90" y="110" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500" fill="#d8b26a">Game &amp; App Asset Forge</text>
+</svg>

@@ -20,7 +20,7 @@
     <!-- UI Component Grid Frame -->
     <rect x="110" y="110" width="292" height="292" rx="36" fill="none" stroke="url(#symbolGrad)" stroke-width="18" stroke-dasharray="24 16"/>
     
-    <!-- Dual Wings Crest Mini -->
+    <!-- Emblem Mini (single object) -->
     <path fill-rule="evenodd" clip-rule="evenodd" d="M225 180 L145 220 V270 L225 310 V255 L200 245 L225 235 V180 Z" fill="url(#symbolGrad)"/>
     <path fill-rule="evenodd" clip-rule="evenodd" d="M287 180 L367 220 V270 L287 310 V255 L312 245 L287 235 V180 Z" fill="url(#symbolGrad)"/>
     
@@ -31,5 +31,5 @@
   </g>
 
   <text x="256" y="390" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">CAUI</text>
-  <text x="256" y="425" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="16" font-weight="500" fill="#94A3B8" letter-spacing="0.2">Sovereign Design System & Core UI</text>
+  <text x="256" y="425" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="16" font-weight="500" fill="#94A3B8" letter-spacing="0.2">Sovereign Design System &amp; Core UI</text>
 </svg>

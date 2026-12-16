@@ -14,15 +14,7 @@
   <rect x="16" y="16" width="368" height="368" rx="68" fill="#121217" stroke="url(#border_grad_fathstore)" stroke-width="6"/>
   <rect x="20" y="20" width="360" height="360" rx="64" fill="url(#glow_fathstore)"/>
 
-  
-  <!-- Dual Wing Cecep Azhar Crest Geometry (Top Watermark / Wings) -->
-  <g opacity="0.45" transform="translate(140, 50) scale(0.09)">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M581 0L0 301V644L581 945V546L421 473L581 399V0ZM529 86L52 332V613L529 859V574L308 473L529 371V86Z" fill="#3B82F6"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M753 0L1334 301V644L753 945V546L913 473L753 399V0ZM805 86L1282 332V613L805 859V574L1026 473L805 371V86Z" fill="#3B82F6"/>
-  </g>
-
-
-  <!-- App Specific Glyph -->
+  <!-- App Specific Glyph — satu objek, tanpa watermark/crest -->
   <g>
     
           <path d="M120 220 L150 170 H250 L280 220 V320 H120 Z" fill="none" stroke="#3B82F6" stroke-width="24" stroke-linejoin="round"/>

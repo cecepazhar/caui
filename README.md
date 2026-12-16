@@ -79,6 +79,20 @@ Batang terakhir disorot dengan `--ca-brand` (ubah lewat `highlight`). Tabel ters
 `variant="card"` (bawaan) = kartu bulat maks 560×340, untuk jendela splash atau overlay;
 `variant="fill"` = memenuhi wadah. Tanpa `progress`, ia berjalan sendiri selama `duration`.
 
+### Ikon aplikasi CA (seragam, tanpa watermark)
+Setiap `src/lib/assets/<slug>/icon*.svg` berisi **satu glyph aplikasi** di atas latar/glow miliknya.
+Watermark/crest author **tidak** disisipkan di ikon aplikasi mana pun — ini berlaku seragam untuk
+seluruh slug (termasuk `caterm`, `camark`, `catable`, `catama`, `cacalm`, `caforge`). Brandmark
+author hanya dipakai sebagai chrome website, bukan sebagai ikon aplikasi atau logo sidebar/splash.
+Untuk CAForge, glyph finalnya adalah **percikan forge** emas `#d8b26a` (kandidat D).
+
+Regenerasi seluruh ikon (4 varian + PNG + ICO untuk semua slug):
+
+```bash
+cd /home/cecep/Products/caui
+CAUI_ASSETS_DIR=$PWD/src/lib/assets python3 scripts/generate_assets.py
+```
+
 ### Import Komponen:
 ```svelte
 <script lang="ts">
