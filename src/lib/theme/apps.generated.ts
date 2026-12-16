@@ -167,3 +167,7 @@ export const CA_APPS_THEMES: AppThemeInfo[] = [
 ];
 
 export type CaAppId = "caterm" | "camark" | "castudio" | "cacash" | "catama" | "fathstore" | "cabench" | "catable" | "capost" | "cabook" | "caproduct" | "cavision" | "caentech" | "caigent" | "gcchub" | "caforge" | "caframework" | "caui";
+
+/** Generic accent ids for `<html data-accent>`. */
+export const CA_ACCENTS = ["violet","sky","emerald","amber","rose","cyan","indigo","teal","orange","pink","slate"] as const;
+export type CaAccent = (typeof CA_ACCENTS)[number];

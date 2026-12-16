@@ -69,6 +69,74 @@
   --ca-border-strong: #3f3f46;
 }
 
+/* Generic accents — product-agnostic brand colours. Set <html data-accent="indigo">.
+   Declared before the per-app themes so an explicit data-theme still wins. */
+[data-accent="violet"] {
+  --ca-brand: #7c3aed;
+  --ca-brand-glow: rgba(124, 58, 237, 0.15);
+  --ca-brand-contrast: #ffffff;
+}
+
+[data-accent="sky"] {
+  --ca-brand: #0284c7;
+  --ca-brand-glow: rgba(2, 132, 199, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="emerald"] {
+  --ca-brand: #059669;
+  --ca-brand-glow: rgba(5, 150, 105, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="amber"] {
+  --ca-brand: #d97706;
+  --ca-brand-glow: rgba(217, 119, 6, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="rose"] {
+  --ca-brand: #e11d48;
+  --ca-brand-glow: rgba(225, 29, 72, 0.15);
+  --ca-brand-contrast: #ffffff;
+}
+
+[data-accent="cyan"] {
+  --ca-brand: #0891b2;
+  --ca-brand-glow: rgba(8, 145, 178, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="indigo"] {
+  --ca-brand: #4f46e5;
+  --ca-brand-glow: rgba(79, 70, 229, 0.15);
+  --ca-brand-contrast: #ffffff;
+}
+
+[data-accent="teal"] {
+  --ca-brand: #0d9488;
+  --ca-brand-glow: rgba(13, 148, 136, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="orange"] {
+  --ca-brand: #ea580c;
+  --ca-brand-glow: rgba(234, 88, 12, 0.15);
+  --ca-brand-contrast: #09090b;
+}
+
+[data-accent="pink"] {
+  --ca-brand: #db2777;
+  --ca-brand-glow: rgba(219, 39, 119, 0.15);
+  --ca-brand-contrast: #ffffff;
+}
+
+[data-accent="slate"] {
+  --ca-brand: #475569;
+  --ca-brand-glow: rgba(71, 85, 105, 0.15);
+  --ca-brand-contrast: #ffffff;
+}
+
 /* 1. CATerm — Sovereign Terminal & SRE Workspace */
 [data-theme="caterm"] {
   --ca-brand: #ef4444;

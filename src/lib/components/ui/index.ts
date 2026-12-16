@@ -15,6 +15,7 @@ export { default as FramelessHeader } from './FramelessHeader.svelte';
 export { default as SplitPane } from './SplitPane.svelte';
 export { default as CommandPalette } from './CommandPalette.svelte';
 export { default as TelemetryCard } from './TelemetryCard.svelte';
+export { default as StatCard } from './StatCard.svelte';
 
 // Extended Primitives
 export { default as Avatar } from './Avatar.svelte';
@@ -110,3 +111,4 @@ export { default as AmbientSettingsCard, type AmbientPreset } from './AmbientSet
 // Navigation / menu types
 export type { MobileNavItem } from './MobileBottomNav.svelte';
 export type { MenuGroup } from './AllMenusSheet.svelte';
+export type { IconName } from './Icon.svelte';

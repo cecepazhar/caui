@@ -10,4 +10,4 @@ export interface AppThemeInfo {
   characteristics: string;
 }
 
-export { CA_APPS_THEMES, type CaAppId } from './apps.generated';
+export { CA_APPS_THEMES, CA_ACCENTS, type CaAppId, type CaAccent } from './apps.generated';

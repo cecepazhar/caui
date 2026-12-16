@@ -44,6 +44,13 @@ function css() {
   out.push('  /* Typography */', `  --ca-font-sans: ${T.font.sans};`, `  --ca-font-mono: ${T.font.mono};`, '');
   out.push('  /* Motion */', vars(T.motion.duration, '--ca-motion-duration-'), vars(T.motion.easing, '--ca-motion-easing-'));
   out.push('}', '', '.dark {', vars(T.modes.dark), '}', '');
+  out.push(
+    '/* Generic accents — product-agnostic brand colours. Set <html data-accent="indigo">.',
+    '   Declared before the per-app themes so an explicit data-theme still wins. */'
+  );
+  for (const [id, hex] of Object.entries(T.accents ?? {})) {
+    out.push(`[data-accent="${id}"] {`, `  --ca-brand: ${hex};`, `  --ca-brand-glow: ${glow(hex)};`, `  --ca-brand-contrast: ${onBrand(hex)};`, '}', '');
+  }
   T.apps.forEach((a, i) => {
     out.push(`/* ${i + 1}. ${a.name} — ${a.role} */`, `[data-theme="${a.id}"] {`);
     out.push(`  --ca-brand: ${a.brand};`, `  --ca-brand-glow: ${glow(a.brand, a.glowAlpha)};`, `  --ca-brand-contrast: ${onBrand(a.brand)};`, '}', '');
@@ -55,7 +62,7 @@ function appsTs() {
   const rows = T.apps.map((a) =>
     `  {\n    id: ${JSON.stringify(a.id)},\n    name: ${JSON.stringify(a.name)},\n    role: ${JSON.stringify(a.role)},\n    color: ${JSON.stringify(a.brand)},\n    glow: ${JSON.stringify(glow(a.brand, a.glowAlpha))},\n    contrast: ${JSON.stringify(onBrand(a.brand))},\n    characteristics: ${JSON.stringify(a.characteristics)}\n  }`
   );
-  return `// ${HEADER}\nimport type { AppThemeInfo } from './index';\n\nexport const CA_APPS_THEMES: AppThemeInfo[] = [\n${rows.join(',\n')}\n];\n\nexport type CaAppId = ${T.apps.map((a) => JSON.stringify(a.id)).join(' | ')};\n`;
+  return `// ${HEADER}\nimport type { AppThemeInfo } from './index';\n\nexport const CA_APPS_THEMES: AppThemeInfo[] = [\n${rows.join(',\n')}\n];\n\nexport type CaAppId = ${T.apps.map((a) => JSON.stringify(a.id)).join(' | ')};\n\n/** Generic accent ids for \`<html data-accent>\`. */\nexport const CA_ACCENTS = ${JSON.stringify(Object.keys(T.accents ?? {}))} as const;\nexport type CaAccent = (typeof CA_ACCENTS)[number];\n`;
 }
 
 const targets = {

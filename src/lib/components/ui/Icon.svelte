@@ -1,13 +1,4 @@
-<script lang="ts">
-  import {
-    Terminal, Server, Cpu, Shield, Sparkles, Settings,
-    Code, Folder, File, Search, ChevronDown, ChevronRight,
-    Check, X, RefreshCw, User, Globe, Moon, Sun,
-    Palette, Zap, Database, Info, TriangleAlert, Lock,
-    Copy, LogOut, Calendar, Upload, Download, Plus, Minus,
-    ChevronLeft, ChevronUp, Trash, Pencil, Filter, Loader
-  } from 'lucide-svelte';
-
+<script module lang="ts">
   export type IconName =
     | 'terminal'
     | 'server'
@@ -46,7 +37,48 @@
     | 'trash'
     | 'edit'
     | 'filter'
-    | 'loader';
+    | 'loader'
+    | 'activity'
+    | 'chart'
+    | 'users'
+    | 'trending-up'
+    | 'trending-down'
+    | 'home'
+    | 'book'
+    | 'mail'
+    | 'clock'
+    | 'star'
+    | 'heart'
+    | 'bell'
+    | 'eye'
+    | 'more'
+    | 'external-link'
+    | 'grid'
+    | 'list'
+    | 'message'
+    | 'layers'
+    | 'credit-card'
+    | 'package'
+    | 'check-circle'
+    | 'arrow-right'
+    | 'arrow-up-right'
+    | 'cart'
+    | 'file-text'
+    | 'rocket'
+    | 'tag';
+</script>
+
+<script lang="ts">
+  import {
+    Terminal, Server, Cpu, Shield, Sparkles, Settings,
+    Code, Folder, File, Search, ChevronDown, ChevronRight,
+    Check, X, RefreshCw, User, Globe, Moon, Sun,
+    Palette, Zap, Database, Info, TriangleAlert, Lock,
+    Copy, LogOut, Calendar, Upload, Download, Plus, Minus,
+    ChevronLeft, ChevronUp, Trash, Pencil, Filter, Loader,
+    Activity, ChartColumn, Users, TrendingUp, TrendingDown, House, BookOpen, Mail, Clock, Star, Heart, Bell, Eye, Ellipsis, ExternalLink, LayoutGrid, List, MessageSquare, Layers, CreditCard, Package, CircleCheck, ArrowRight, ArrowUpRight, ShoppingCart, FileText, Rocket, Tag
+  } from 'lucide-svelte';
+
 
   interface Props {
     name: IconName;
@@ -99,6 +131,34 @@
     'edit': Pencil,
     'filter': Filter,
     'loader': Loader,
+    'activity': Activity,
+    'chart': ChartColumn,
+    'users': Users,
+    'trending-up': TrendingUp,
+    'trending-down': TrendingDown,
+    'home': House,
+    'book': BookOpen,
+    'mail': Mail,
+    'clock': Clock,
+    'star': Star,
+    'heart': Heart,
+    'bell': Bell,
+    'eye': Eye,
+    'more': Ellipsis,
+    'external-link': ExternalLink,
+    'grid': LayoutGrid,
+    'list': List,
+    'message': MessageSquare,
+    'layers': Layers,
+    'credit-card': CreditCard,
+    'package': Package,
+    'check-circle': CircleCheck,
+    'arrow-right': ArrowRight,
+    'arrow-up-right': ArrowUpRight,
+    'cart': ShoppingCart,
+    'file-text': FileText,
+    'rocket': Rocket,
+    'tag': Tag,
   };
 </script>
 

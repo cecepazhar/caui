@@ -48,6 +48,22 @@ Aplikasi tanpa Tailwind cukup memakai `@cecepazhar/caui/tokens.css`.
 Warna brand mengikuti aplikasi: pasang `data-theme="<id>"` di `<html>`
 (lihat `CA_APPS_THEMES`, misal `caforge`, `cacash`, `caterm`).
 
+Aplikasi di luar keluarga CA (misalnya produk dari CAFramework) memakai aksen generik:
+`data-accent="<warna>"` di `<html>` (lihat `CA_ACCENTS`: `indigo`, `sky`, `emerald`, …).
+Jika keduanya dipasang, `data-theme` yang menang.
+
+### Halaman di dalam shell aplikasi
+`PageContainer` bawaan melukis kanvasnya sendiri. Di dalam shell yang sudah punya latar,
+pakai `surface="none"` agar halaman tidak tampil sebagai blok gelap terpisah:
+```svelte
+<PageContainer surface="none" width="wide">…</PageContainer>
+```
+
+### Kartu metrik
+```svelte
+<StatCard label="Pendapatan" value="Rp 12,4 jt" icon="chart" delta="+12,4%" trend="up" hint="vs bulan lalu" />
+```
+
 ### Splash screen
 ```svelte
 <SplashScreen appName="CAForge" version="0.1.0" tagline="Game & App Asset Forge"
