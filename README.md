@@ -64,6 +64,13 @@ pakai `surface="none"` agar halaman tidak tampil sebagai blok gelap terpisah:
 <StatCard label="Pendapatan" value="Rp 12,4 jt" icon="chart" delta="+12,4%" trend="up" hint="vs bulan lalu" />
 ```
 
+### Grafik batang
+```svelte
+<BarChart label="Pendapatan per bulan" data={[{ label: 'Jan', value: 18 }, { label: 'Feb', value: 22 }]}
+  format={(v) => `${v} jt`} />
+```
+Batang terakhir disorot dengan `--ca-brand` (ubah lewat `highlight`). Tabel tersembunyi untuk pembaca layar ikut dirender.
+
 ### Splash screen
 ```svelte
 <SplashScreen appName="CAForge" version="0.1.0" tagline="Game & App Asset Forge"

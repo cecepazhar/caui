@@ -29,5 +29,5 @@
   role="status"
   aria-busy="true"
   aria-label="Loading"
-  class="animate-pulse {shapeClasses[variant]} {sizeClasses[variant][size]} bg-neutral-800/80 {customClass}"
+  class="animate-pulse {shapeClasses[variant]} {sizeClasses[variant][size]} bg-[var(--ca-surface-subtle)] {customClass}"
 ></div>

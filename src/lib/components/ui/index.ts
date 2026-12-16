@@ -16,6 +16,7 @@ export { default as SplitPane } from './SplitPane.svelte';
 export { default as CommandPalette } from './CommandPalette.svelte';
 export { default as TelemetryCard } from './TelemetryCard.svelte';
 export { default as StatCard } from './StatCard.svelte';
+export { default as BarChart, type BarDatum } from './BarChart.svelte';
 
 // Extended Primitives
 export { default as Avatar } from './Avatar.svelte';
