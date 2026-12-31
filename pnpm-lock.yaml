@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@caicon/svelte':
+        specifier: file:../caicon/packages/svelte
+        version: file:../caicon/packages/svelte(svelte@5.57.2(@typescript-eslint/types@8.71.1))
       lucide-svelte:
         specifier: ^0.474.0
         version: 0.474.0(svelte@5.57.2(@typescript-eslint/types@8.71.1))
@@ -145,6 +148,11 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@caicon/svelte@file:../caicon/packages/svelte':
+    resolution: {directory: ../caicon/packages/svelte, type: directory}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@csstools/color-helpers@6.1.2':
     resolution: {integrity: sha512-grhRy3OKmniaAEKXMjua5z/EODX0MSqBGjunw8+j/3HQjOnahs2AGhvEOIYVUWcU6ScApbhLhVrQTX8XqrMrow==}
@@ -1906,6 +1914,10 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@caicon/svelte@file:../caicon/packages/svelte(svelte@5.57.2(@typescript-eslint/types@8.71.1))':
+    dependencies:
+      svelte: 5.57.2(@typescript-eslint/types@8.71.1)
 
   '@csstools/color-helpers@6.1.2': {}
 

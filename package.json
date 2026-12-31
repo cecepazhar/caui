@@ -52,6 +52,7 @@
     "svelte": "^5.0.0"
   },
   "dependencies": {
+    "@caicon/svelte": "file:../caicon/packages/svelte",
     "lucide-svelte": "^0.474.0"
   },
   "devDependencies": {
